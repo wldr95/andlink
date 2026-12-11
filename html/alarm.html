@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="format-detection" content="telephone=no" />
+  <title>闹钟提醒</title>
+  <link rel="stylesheet" href="../css/alarm.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="page-header">
+    <button type="button" class="back-btn" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <h1 class="page-title">闹钟提醒</h1>
+    <span class="header-side" aria-hidden="true"></span>
+  </header>
+
+  <!-- 列表视图（含空态） -->
+  <main class="view" id="listView">
+    <div class="empty-state" id="emptyState">
+      <img class="empty-img" src="../image/icon_no_clock.png" alt="" />
+      <p class="empty-text">暂无闹钟提醒</p>
+    </div>
+    <ul class="alarm-list" id="alarmList"></ul>
+  </main>
+
+  <!-- 新增 / 编辑视图 -->
+  <main class="view view-editor is-hidden" id="editorView">
+    <!-- 时间轮盘 -->
+    <section class="time-wheel">
+      <div class="wheel-highlight" aria-hidden="true"></div>
+      <div class="wheel-col" id="hourWheel" aria-label="小时"></div>
+      <span class="wheel-colon" aria-hidden="true">:</span>
+      <div class="wheel-col" id="minuteWheel" aria-label="分钟"></div>
+    </section>
+
+    <!-- 表单 -->
+    <section class="form-card">
+      <h2 class="form-label">提醒内容</h2>
+      <div class="content-field">
+        <input type="text" id="contentInput" maxlength="10" placeholder="请输入内容..."
+               autocomplete="off" />
+        <span class="content-hint">最多10个字</span>
+      </div>
+
+      <button type="button" class="form-row" id="repeatRow">
+        <span class="form-row-label">重复</span>
+        <span class="form-value">
+          <em id="repeatValue">从不</em>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </span>
+      </button>
+
+      <div class="form-row form-row--static">
+        <span class="form-row-label">提醒方式</span>
+        <span class="form-value form-value--plain">语音播报</span>
+      </div>
+
+      <button type="button" class="form-row" id="countRow">
+        <span class="form-row-label">提醒次数</span>
+        <span class="form-value">
+          <em id="countValue">3次</em>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </span>
+      </button>
+    </section>
+  </main>
+
+  <!-- 列表底部按钮 -->
+  <footer class="footer-bar" id="footerList">
+    <button type="button" class="btn btn-primary btn-block" id="btnAdd">
+      <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      添加闹钟提醒
+    </button>
+  </footer>
+
+  <!-- 编辑底部按钮 -->
+  <footer class="footer-bar footer-bar--editor is-hidden" id="footerEditor">
+    <button type="button" class="btn btn-outline" id="btnDelete">删除</button>
+    <button type="button" class="btn btn-primary" id="btnSave" disabled>保存</button>
+  </footer>
+
+  <!-- 弹层：重复 / 提醒次数 -->
+  <div class="sheet-mask" id="sheetMask"></div>
+
+  <section class="sheet" id="repeatSheet" role="dialog" aria-modal="true" aria-label="请选择重复">
+    <div class="sheet-head">
+      <h2 class="sheet-title">请选择重复</h2>
+      <button type="button" class="sheet-close" data-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <ul class="sheet-options" id="repeatOptions"></ul>
+    <button type="button" class="btn btn-primary sheet-cta" id="repeatConfirm">确认</button>
+  </section>
+
+  <section class="sheet" id="countSheet" role="dialog" aria-modal="true" aria-label="请选择提醒次数">
+    <div class="sheet-head">
+      <h2 class="sheet-title">请选择提醒次数</h2>
+      <button type="button" class="sheet-close" data-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <ul class="sheet-options" id="countOptions"></ul>
+    <button type="button" class="btn btn-primary sheet-cta" id="countConfirm">确认</button>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 移动爱家 JSSDK（UMD，全局名 uniappBridgeUmd） -->
+  <script src="https://cloudcdn.hjq.komect.com/jssdk/v210/uniappBridgeUmd.2.1.0.js"></script>
+  <script src="../JavaScript/bridge.js"></script>
+  <script src="../JavaScript/alarm.js"></script>
+</body>
+</html>

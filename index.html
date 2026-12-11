@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="format-detection" content="telephone=no" />
+  <title>智能守护夜灯</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="page-header">
+    <button type="button" class="icon-btn" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <h1 class="page-title">智能守护夜灯</h1>
+    <span class="header-side" aria-hidden="true"></span>
+  </header>
+
+  <main class="page-main">
+    <!-- 设备头图区 -->
+    <section class="device-hero">
+      <div class="device-meta">
+        <h2 class="device-name">来邦——智能守护夜灯</h2>
+        <div class="device-tags">
+          <span class="device-tag" id="onlineTag">
+            <img class="tag-icon" id="onlineIcon" src="./image/icon_status_link_on.png" alt="" />
+            <span id="onlineText">在线</span>
+          </span>
+          <span class="device-tag" id="lightTag">
+            <img class="tag-icon" id="lightIcon" src="./image/icon_status_light_on.png" alt="" />
+            <span id="lightText">已开灯</span>
+          </span>
+        </div>
+      </div>
+      <div class="device-figure">
+        <img class="device-img" src="./image/icon_home_t8.png" alt="智能守护夜灯" />
+      </div>
+    </section>
+
+    <!-- 快捷操作与记录 -->
+    <section class="quick-grid">
+      <button type="button" class="quick-card" data-action="lightOn">
+        <img class="quick-icon" src="./image/icon_open_light.png" alt="" />
+        <span class="quick-label">一键开灯</span>
+      </button>
+
+      <button type="button" class="quick-card" data-action="lightOff">
+        <img class="quick-icon" src="./image/icon_close_light.png" alt="" />
+        <span class="quick-label">一键关灯</span>
+      </button>
+
+      <section class="record-card">
+        <div class="record-head">
+          <h3 class="record-title">通话记录</h3>
+          <button type="button" class="record-more" data-action="callLog">更多
+            <svg class="more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+        <ul class="record-list" id="callList"></ul>
+      </section>
+
+      <section class="record-card">
+        <div class="record-head">
+          <h3 class="record-title">告警记录</h3>
+          <button type="button" class="record-more" data-action="alarmLog">更多
+            <svg class="more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+        <ul class="record-list" id="alarmList"></ul>
+      </section>
+    </section>
+
+    <!-- 设备功能 -->
+    <section class="feature-card">
+      <h3 class="feature-title">设备功能</h3>
+      <div class="feature-grid">
+        <button type="button" class="feature-item" data-action="sosContact">
+          <img class="feature-icon" src="./image/icon_sos_contact.png" alt="" />
+          <span class="feature-label">SOS联系人</span>
+        </button>
+        <button type="button" class="feature-item" data-action="whiteList">
+          <img class="feature-icon" src="./image/icon_device_white_list.png" alt="" />
+          <span class="feature-label">设备白名单</span>
+        </button>
+        <button type="button" class="feature-item" data-action="alarmClock">
+          <img class="feature-icon" src="./image/icon_alarm_tip.png" alt="" />
+          <span class="feature-label">闹钟提醒</span>
+        </button>
+        <button type="button" class="feature-item" data-action="settings">
+          <img class="feature-icon" src="./image/icon_set.png" alt="" />
+          <span class="feature-label">设置</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 运营位 -->
+    <section class="promo-banner" id="silverBanner">
+      <img class="promo-img" src="./image/icon_silver_age_protection.png"
+           alt="银龄守护，老人定位、健康全面守护" />
+      <button type="button" class="banner-close" id="silverBannerClose" aria-label="关闭"></button>
+    </section>
+
+    <section class="promo-row">
+      <div class="promo-card">
+        <img src="./image/icon_warm_care.png" alt="暖心关怀，设置智能提醒服务" />
+      </div>
+      <div class="promo-card">
+        <img src="./image/icon_home_security_protect.png" alt="安居守护，全方位的安全守护" />
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 移动爱家 JSSDK（UMD，全局名 uniappBridgeUmd） -->
+  <script src="https://cloudcdn.hjq.komect.com/jssdk/v210/uniappBridgeUmd.2.1.0.js"></script>
+  <script src="./JavaScript/bridge.js"></script>
+  <!-- 物模型配置（必须在 main.js 之前加载） -->
+  <script src="./JavaScript/device-model.js"></script>
+  <script src="./JavaScript/main.js"></script>
+</body>
+</html>

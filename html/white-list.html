@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="format-detection" content="telephone=no" />
+  <title>设备白名单</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/white-list.css" />
+</head>
+<body>
+  <!-- 顶部返回 -->
+  <header class="page-header">
+    <button type="button" class="icon-btn" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <h1 class="page-title">设备白名单</h1>
+  </header>
+
+  <main class="white-main">
+    <!-- 说明 -->
+    <p class="notice is-hidden" id="notice">
+      <img class="notice-icon" src="../image/icon_tip.png" alt="" />
+      <span>SOS联系人以外号码需添加白名单后才可呼入</span>
+    </p>
+
+    <!-- 白名单列表 -->
+    <section class="contact-list" id="contactList"></section>
+
+    <!-- 空态 -->
+    <div class="empty-state is-hidden" id="emptyState">
+      <img class="empty-img" src="../image/icon_no_device_white_list.png" alt="" />
+      <h2 class="empty-title">暂无设备白名单</h2>
+      <p class="empty-desc">SOS联系人以外号码需要添加到<br />设备白名单里才可呼入</p>
+    </div>
+  </main>
+
+  <!-- 底部操作 -->
+  <div class="footer">
+    <button type="button" class="btn-add" id="btnAdd">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>添加白名单</span>
+    </button>
+    <button type="button" class="btn-save" id="btnSave">保存</button>
+  </div>
+
+  <!-- 选择联系人类型 -->
+  <div class="sheet-mask is-hidden" id="sheetMask">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="请选择联系人类型">
+      <div class="sheet-header">
+        <span class="sheet-title">请选择联系人类型</span>
+        <button type="button" class="sheet-close" id="sheetClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="sheet-list" id="sheetList"></ul>
+      <button type="button" class="sheet-confirm" id="sheetConfirm">确认</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 移动爱家 JSSDK（UMD，全局名 uniappBridgeUmd） -->
+  <script src="https://cloudcdn.hjq.komect.com/jssdk/v210/uniappBridgeUmd.2.1.0.js"></script>
+  <script src="../JavaScript/bridge.js"></script>
+  <script src="../JavaScript/device-model.js"></script>
+  <script src="../JavaScript/white-list.js"></script>
+</body>
+</html>

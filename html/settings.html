@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="format-detection" content="telephone=no" />
+  <title>设置</title>
+  <link rel="stylesheet" href="../css/settings.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="page-header">
+    <button type="button" class="back-btn" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <h1 class="page-title">设置</h1>
+    <span class="header-side" aria-hidden="true"></span>
+  </header>
+
+  <main class="page-main">
+    <ul class="setting-list" id="settingList"></ul>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 移动爱家 JSSDK（UMD，全局名 uniappBridgeUmd） -->
+  <script src="https://cloudcdn.hjq.komect.com/jssdk/v210/uniappBridgeUmd.2.1.0.js"></script>
+  <script src="../JavaScript/bridge.js"></script>
+  <script src="../JavaScript/settings.js"></script>
+</body>
+</html>

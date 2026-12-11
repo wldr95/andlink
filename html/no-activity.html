@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="format-detection" content="telephone=no" />
+  <title>无生命活动提醒设置</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/no-activity.css" />
+</head>
+<body>
+  <!-- 顶部返回 -->
+  <header class="page-header">
+    <button type="button" class="icon-btn" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <h1 class="page-title">无生命活动提醒设置</h1>
+  </header>
+
+  <main class="activity-main">
+    <!-- 生命活动监测开关 -->
+    <section class="card">
+      <div class="row">
+        <span class="row-label">生命活动监测</span>
+        <button type="button" class="switch is-on" id="monitorSwitch" role="switch"
+                aria-checked="true" aria-label="生命活动监测">
+          <span class="switch-knob"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 监测时长 -->
+    <section class="card">
+      <button type="button" class="row" id="rowDuration">
+        <span class="row-label">无生命活动监测时长</span>
+        <span class="row-value" id="durationValue">--</span>
+        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </section>
+
+    <p class="hint" id="durationHint"></p>
+
+    <!-- 报警前提醒次数 -->
+    <section class="card">
+      <button type="button" class="row" id="rowRemind">
+        <span class="row-label">报警前提醒次数</span>
+        <span class="row-value" id="remindValue">--</span>
+        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </section>
+
+    <p class="hint" id="remindHint"></p>
+  </main>
+
+  <!-- 底部保存 -->
+  <div class="footer">
+    <button type="button" class="btn-save" id="btnSave">保存</button>
+  </div>
+
+  <!-- 监测时长选择弹层 -->
+  <div class="sheet-mask is-hidden" id="durationMask">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="请选择无生命活动监测时长">
+      <div class="sheet-header">
+        <span class="sheet-title">请选择无生命活动监测时长</span>
+        <button type="button" class="sheet-close" id="durationClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="sheet-list" id="durationList"></ul>
+      <button type="button" class="sheet-confirm" id="durationConfirm">确认</button>
+    </div>
+  </div>
+
+  <!-- 提醒次数选择弹层 -->
+  <div class="sheet-mask is-hidden" id="remindMask">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="请选择报警前提醒次数">
+      <div class="sheet-header">
+        <span class="sheet-title">请选择报警前提醒次数</span>
+        <button type="button" class="sheet-close" id="remindClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="sheet-list" id="remindList"></ul>
+      <button type="button" class="sheet-confirm" id="remindConfirm">确认</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 移动爱家 JSSDK（UMD，全局名 uniappBridgeUmd） -->
+  <script src="https://cloudcdn.hjq.komect.com/jssdk/v210/uniappBridgeUmd.2.1.0.js"></script>
+  <script src="../JavaScript/bridge.js"></script>
+  <script src="../JavaScript/device-model.js"></script>
+  <script src="../JavaScript/no-activity.js"></script>
+</body>
+</html>

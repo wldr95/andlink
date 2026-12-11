@@ -1,0 +1,108 @@
+/* 方言命令录入页 */
+
+body {
+  background: #f5f6f8;
+}
+
+/* ---------- 顶部标题 ---------- */
+.page-header {
+  position: relative;
+  justify-content: center;
+}
+
+.page-header .icon-btn {
+  position: absolute;
+  left: 8px;
+  bottom: 2px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #14161a;
+}
+
+.cmd-main {
+  padding: 10px 16px calc(28px + env(safe-area-inset-bottom, 0));
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.card + .card {
+  margin-top: 10px;
+}
+
+.card-title {
+  margin: 0;
+  padding: 16px 16px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #12141a;
+}
+
+.cmd-list {
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.cmd-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+}
+
+/* 标题与首行、行与行之间的分割线 */
+.cmd-item + .cmd-item::before,
+.cmd-item:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #f2f4f7;
+}
+
+.cmd-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: #7c8595;
+}
+
+.cmd-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #12141a;
+}
+
+/* ---------- 设置按钮 ---------- */
+.set-btn {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #2f7cf6;
+  cursor: pointer;
+}
+
+.set-btn:active {
+  opacity: 0.7;
+}

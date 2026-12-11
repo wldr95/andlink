@@ -1,0 +1,102 @@
+/* 来电接听设置页 */
+
+body {
+  background: #f2f3f5;
+}
+
+/* ---------- 顶部标题 ---------- */
+.page-header {
+  position: relative;
+  justify-content: center;
+}
+
+.page-header .icon-btn {
+  position: absolute;
+  left: 8px;
+  bottom: 2px;
+}
+
+/* ---------- 选项列表 ---------- */
+.answer-main {
+  padding: 12px 16px calc(104px + env(safe-area-inset-bottom, 0));
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  color: #14161a;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.option-item.is-active {
+  border-color: #3b7cf6;
+  background: #eaf2ff;
+}
+
+.option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.option-check {
+  flex: 0 0 auto;
+  display: none;
+  width: 22px;
+  height: 22px;
+  margin-left: 12px;
+  color: #3b7cf6;
+}
+
+.option-item.is-active .option-check {
+  display: block;
+}
+
+/* ---------- 底部保存 ---------- */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0));
+  background: #f2f3f5;
+}
+
+.btn-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 23px;
+  background: #3b7cf6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-save:active {
+  opacity: 0.88;
+}

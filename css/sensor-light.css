@@ -1,0 +1,295 @@
+/* 感应灯设置页 */
+
+body {
+  background: #f2f3f5;
+}
+
+/* ---------- 顶部标题 ---------- */
+.page-header {
+  position: relative;
+  justify-content: center;
+}
+
+.page-header .icon-btn {
+  position: absolute;
+  left: 8px;
+  bottom: 2px;
+}
+
+/* ---------- 设置卡片 ---------- */
+.sensor-main {
+  padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0));
+}
+
+.sensor-card {
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.sensor-card + .sensor-card {
+  margin-top: 12px;
+}
+
+.sensor-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sensor-row:active {
+  opacity: 0.85;
+}
+
+.row-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #14161a;
+}
+
+.row-value {
+  margin-left: auto;
+  font-size: 15px;
+  color: #8b95a7;
+}
+
+.row-arrow {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-left: 4px;
+  color: #c6ccd6;
+}
+
+/* ---------- 开关 ---------- */
+.switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #e3e5e9;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.switch.is-on {
+  background: #3b7cf6;
+}
+
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.switch.is-on .switch-knob {
+  transform: translateX(18px);
+}
+
+/* ---------- 底部弹层 ---------- */
+.sheet-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.sheet {
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 4px 16px calc(16px + env(safe-area-inset-bottom, 0));
+  border-radius: 20px 20px 0 0;
+  background: #ffffff;
+  animation: sheet-in 0.24s ease;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  height: 58px;
+}
+
+.sheet-title {
+  flex: 1 1 auto;
+  font-size: 17px;
+  font-weight: 500;
+  color: #17191d;
+}
+
+.sheet-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #17191d;
+  cursor: pointer;
+}
+
+.sheet-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sheet-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 23px;
+  background: #3b7cf6;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sheet-confirm:active {
+  opacity: 0.88;
+}
+
+/* ---------- 时间轮盘 ---------- */
+.picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-bottom: 14px;
+}
+
+.picker-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 40px;
+  margin-top: -20px;
+  border: 1px solid #b9d2ff;
+  border-radius: 10px;
+  background: #f5f9ff;
+  pointer-events: none;
+}
+
+.picker-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.picker-sep {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 40px;
+  font-size: 16px;
+  color: #14161a;
+  text-align: center;
+}
+
+.picker-colon {
+  width: 14px;
+  font-size: 16px;
+  color: #14161a;
+  text-align: center;
+}
+
+.wheel {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 200px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.wheel::-webkit-scrollbar {
+  display: none;
+}
+
+.wheel-inner {
+  padding: 80px 0;
+}
+
+.wheel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  font-size: 17px;
+  color: #c3c8d2;
+  scroll-snap-align: center;
+  transition: color 0.15s ease;
+}
+
+.wheel-item.is-active {
+  color: #14161a;
+}
+
+/* ---------- 时长选项 ---------- */
+.sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0 0 18px;
+  list-style: none;
+}
+
+.sheet-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f5f6f8;
+  font-size: 17px;
+  color: #17191d;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sheet-item.is-pending {
+  border-color: #3b7cf6;
+  background: #eaf2ff;
+}

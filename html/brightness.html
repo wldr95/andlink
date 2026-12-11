@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="format-detection" content="telephone=no" />
+  <title>亮灯调节设置</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/brightness.css" />
+</head>
+<body>
+  <!-- 顶部返回 -->
+  <header class="page-header">
+    <button type="button" class="icon-btn" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <h1 class="page-title">亮灯调节设置</h1>
+  </header>
+
+  <main class="brightness-main">
+    <!-- 设备图 -->
+    <div class="device-figure">
+      <img class="device-img" src="../image/icon_device_t8_ai.png" alt="智能守护夜灯" />
+    </div>
+
+    <!-- 亮度入口 -->
+    <button type="button" class="brightness-row" id="rowBrightness">
+      <span class="row-label">亮度</span>
+      <span class="row-value" id="brightnessValue">--</span>
+      <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </main>
+
+  <!-- 亮度选择弹层 -->
+  <div class="sheet-mask is-hidden" id="sheetMask">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="请选择亮度">
+      <div class="sheet-header">
+        <span class="sheet-title">请选择亮度</span>
+        <button type="button" class="sheet-close" id="sheetClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="sheet-list" id="brightnessList"></ul>
+      <button type="button" class="sheet-confirm" id="sheetConfirm">确认</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 移动爱家 JSSDK（UMD，全局名 uniappBridgeUmd） -->
+  <script src="https://cloudcdn.hjq.komect.com/jssdk/v210/uniappBridgeUmd.2.1.0.js"></script>
+  <script src="../JavaScript/bridge.js"></script>
+  <script src="../JavaScript/brightness.js"></script>
+</body>
+</html>

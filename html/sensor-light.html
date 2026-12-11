@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="format-detection" content="telephone=no" />
+  <title>感应灯设置</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/sensor-light.css" />
+</head>
+<body>
+  <!-- 顶部返回 -->
+  <header class="page-header">
+    <button type="button" class="icon-btn" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <h1 class="page-title">感应灯设置</h1>
+  </header>
+
+  <main class="sensor-main">
+    <!-- 感应灯开关 -->
+    <section class="sensor-card">
+      <div class="sensor-row">
+        <span class="row-label">感应灯</span>
+        <button type="button" class="switch is-on" id="sensorSwitch" role="switch"
+                aria-checked="true" aria-label="感应灯">
+          <span class="switch-knob"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 感应时间 -->
+    <section class="sensor-card">
+      <button type="button" class="sensor-row" id="rowTime">
+        <span class="row-label">感应时间</span>
+        <span class="row-value" id="timeValue">--</span>
+        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- 亮灯时长 -->
+    <section class="sensor-card">
+      <button type="button" class="sensor-row" id="rowDuration">
+        <span class="row-label">亮灯时长</span>
+        <span class="row-value" id="durationValue">--</span>
+        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </section>
+  </main>
+
+  <!-- 感应时间选择弹层 -->
+  <div class="sheet-mask is-hidden" id="timeMask">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="请选择感应时间">
+      <div class="sheet-header">
+        <span class="sheet-title">请选择感应时间</span>
+        <button type="button" class="sheet-close" id="timeClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="picker" id="timePicker">
+        <span class="picker-band" aria-hidden="true"></span>
+        <div class="picker-side">
+          <div class="wheel" id="wheelStartHour"></div>
+          <span class="picker-colon">:</span>
+          <div class="wheel" id="wheelStartMinute"></div>
+        </div>
+        <span class="picker-sep">至</span>
+        <div class="picker-side">
+          <div class="wheel" id="wheelEndHour"></div>
+          <span class="picker-colon">:</span>
+          <div class="wheel" id="wheelEndMinute"></div>
+        </div>
+      </div>
+
+      <button type="button" class="sheet-confirm" id="timeConfirm">确认</button>
+    </div>
+  </div>
+
+  <!-- 亮灯时长选择弹层 -->
+  <div class="sheet-mask is-hidden" id="durationMask">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="请选择亮灯时长">
+      <div class="sheet-header">
+        <span class="sheet-title">请选择亮灯时长</span>
+        <button type="button" class="sheet-close" id="durationClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="sheet-list" id="durationList"></ul>
+      <button type="button" class="sheet-confirm" id="durationConfirm">确认</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 移动爱家 JSSDK（UMD，全局名 uniappBridgeUmd） -->
+  <script src="https://cloudcdn.hjq.komect.com/jssdk/v210/uniappBridgeUmd.2.1.0.js"></script>
+  <script src="../JavaScript/bridge.js"></script>
+  <script src="../JavaScript/device-model.js"></script>
+  <script src="../JavaScript/sensor-light.js"></script>
+</body>
+</html>

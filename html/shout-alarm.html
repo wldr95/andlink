@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="format-detection" content="telephone=no" />
+  <title>喊话报警设置</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/shout-alarm.css" />
+</head>
+<body>
+  <!-- 顶部返回 -->
+  <header class="page-header">
+    <button type="button" class="icon-btn" id="btnBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <h1 class="page-title">喊话报警设置</h1>
+  </header>
+
+  <main class="shout-main">
+    <!-- 喊话报警开关 -->
+    <section class="card">
+      <div class="row">
+        <span class="row-label">喊话报警</span>
+        <button type="button" class="switch is-on" id="shoutSwitch" role="switch"
+                aria-checked="true" aria-label="喊话报警">
+          <span class="switch-knob"></span>
+        </button>
+      </div>
+    </section>
+
+    <p class="section-hint">请选择触发喊话报警的生效关键词</p>
+
+    <!-- 关键词 -->
+    <section class="card card--keywords">
+      <div class="keyword-grid" id="keywordGrid"></div>
+      <button type="button" class="dialect-link" id="btnDialect">
+        <img class="dialect-icon" src="../image/icon_dialect_setting.png" alt="" />
+        <span>设置自定义方言</span>
+      </button>
+    </section>
+
+    <!-- 喊话报警次数 -->
+    <section class="card">
+      <button type="button" class="row" id="rowCount">
+        <span class="row-label">喊话报警次数</span>
+        <span class="row-value" id="countValue">--</span>
+        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </section>
+
+    <p class="hint" id="countHint"></p>
+
+    <!-- 喊话报警灵敏度 -->
+    <section class="card">
+      <button type="button" class="row" id="rowSensitivity">
+        <span class="row-label">喊话报警灵敏度</span>
+        <span class="row-value" id="sensitivityValue">--</span>
+        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </section>
+
+    <p class="hint">推荐使用标准灵敏度</p>
+  </main>
+
+  <!-- 底部保存 -->
+  <div class="footer">
+    <button type="button" class="btn-save" id="btnSave">保存</button>
+  </div>
+
+  <!-- 报警次数选择弹层 -->
+  <div class="sheet-mask is-hidden" id="countMask">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="请选择喊话报警次数">
+      <div class="sheet-header">
+        <span class="sheet-title">请选择喊话报警次数</span>
+        <button type="button" class="sheet-close" id="countClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="sheet-list" id="countList"></ul>
+      <button type="button" class="sheet-confirm" id="countConfirm">确认</button>
+    </div>
+  </div>
+
+  <!-- 灵敏度选择弹层 -->
+  <div class="sheet-mask is-hidden" id="sensitivityMask">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="请选择喊话报警灵敏度">
+      <div class="sheet-header">
+        <span class="sheet-title">请选择喊话报警灵敏度</span>
+        <button type="button" class="sheet-close" id="sensitivityClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="sheet-list" id="sensitivityList"></ul>
+      <button type="button" class="sheet-confirm" id="sensitivityConfirm">确认</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 移动爱家 JSSDK（UMD，全局名 uniappBridgeUmd） -->
+  <script src="https://cloudcdn.hjq.komect.com/jssdk/v210/uniappBridgeUmd.2.1.0.js"></script>
+  <script src="../JavaScript/bridge.js"></script>
+  <script src="../JavaScript/device-model.js"></script>
+  <script src="../JavaScript/shout-alarm.js"></script>
+</body>
+</html>

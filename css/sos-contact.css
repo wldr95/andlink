@@ -1,0 +1,429 @@
+/* SOS联系人页 */
+
+body {
+  background: #f2f3f5;
+}
+
+/* ---------- 顶部标题 ---------- */
+.page-header {
+  position: relative;
+  justify-content: center;
+}
+
+.page-header .icon-btn {
+  position: absolute;
+  left: 8px;
+  bottom: 2px;
+}
+
+/* ---------- 内容区 ---------- */
+.sos-main {
+  padding: 12px 16px calc(96px + env(safe-area-inset-bottom, 0));
+}
+
+/* ---------- 说明条 ---------- */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #e8f1fe;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #2f7cf6;
+}
+
+.notice-icon {
+  flex: 0 0 auto;
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.card + .card {
+  margin-top: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #14161a;
+}
+
+.row-value {
+  margin-left: auto;
+  font-size: 15px;
+  color: #8b95a7;
+}
+
+.row-arrow {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-left: 4px;
+  color: #c6ccd6;
+}
+
+/* ---------- 开关 ---------- */
+.switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #e3e5e9;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.switch.is-on {
+  background: #3b7cf6;
+}
+
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.switch.is-on .switch-knob {
+  transform: translateX(18px);
+}
+
+/* ---------- 联系人卡片 ---------- */
+.contact-list:empty {
+  display: none;
+}
+
+.contact-card {
+  margin-top: 12px;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.contact-head {
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.contact-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #14161a;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.icon-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3b7cf6;
+  cursor: pointer;
+}
+
+.icon-action svg {
+  width: 18px;
+  height: 18px;
+}
+
+.drag-icon {
+  display: block;
+  width: 18px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* 拖动图标：按住可上下拖动排序 */
+.icon-action--drag {
+  touch-action: none;
+  cursor: grab;
+}
+
+/* 拖动中的卡片跟随手指 */
+.contact-card.is-dragging {
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 6px 18px rgba(20, 22, 26, 0.14);
+  transform-origin: center center;
+  transition: none;
+}
+
+.icon-action:active {
+  opacity: 0.7;
+}
+
+.field {
+  margin-top: 12px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #6b7280;
+}
+
+.field-required {
+  margin-right: 2px;
+  color: #f4453f;
+}
+
+.field-box {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f5f6f8;
+}
+
+.field-box:focus-within {
+  border-color: #3b7cf6;
+  background: #ffffff;
+}
+
+.field-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  color: #14161a;
+  outline: none;
+}
+
+.field-input::placeholder {
+  color: #a9b0bd;
+}
+
+.field-pick {
+  flex: 0 0 auto;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: #3b7cf6;
+  cursor: pointer;
+}
+
+.field-pick:active {
+  opacity: 0.7;
+}
+
+/* ---------- 添加联系人 ---------- */
+.btn-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 46px;
+  margin-top: 12px;
+  border: 1px dashed #9dbcf7;
+  border-radius: 23px;
+  background: #eef4ff;
+  font-family: inherit;
+  font-size: 15px;
+  color: #3b7cf6;
+  cursor: pointer;
+}
+
+.btn-add svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-add:active {
+  opacity: 0.85;
+}
+
+/* ---------- 底部保存 ---------- */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0));
+  background: #f2f3f5;
+}
+
+.btn-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 23px;
+  background: #3b7cf6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-save:active {
+  opacity: 0.88;
+}
+
+/* ---------- 底部弹层 ---------- */
+.sheet-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.sheet {
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 4px 16px calc(16px + env(safe-area-inset-bottom, 0));
+  border-radius: 20px 20px 0 0;
+  background: #ffffff;
+  animation: sheet-in 0.24s ease;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  height: 58px;
+}
+
+.sheet-title {
+  flex: 1 1 auto;
+  font-size: 17px;
+  font-weight: 500;
+  color: #17191d;
+}
+
+.sheet-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #17191d;
+  cursor: pointer;
+}
+
+.sheet-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0 0 18px;
+  list-style: none;
+}
+
+.sheet-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f5f6f8;
+  font-size: 17px;
+  color: #17191d;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sheet-item.is-pending {
+  border-color: #3b7cf6;
+  background: #eaf2ff;
+}
+
+.sheet-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 23px;
+  background: #3b7cf6;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sheet-confirm:active {
+  opacity: 0.88;
+}
